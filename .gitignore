@@ -1,0 +1,16 @@
+# Arduino build output
+build/
+*.elf
+*.hex
+*.bin
+
+# Editor and local settings
+.vscode/
+.idea/
+*.bak
+*.tmp
+
+# Local secrets and environment files
+.env
+.env.*
+secrets.h
