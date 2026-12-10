@@ -1,13 +1,13 @@
 // Fire-fighting robot control sketch from the supplied code text file. 
 
 
-#define LM1 2                       //define the pin numbers for motor
+#define LM1 r                       //define the pin numbers for motor
 
 #define LM2 3
 
 #define RM1 7
 
-#define RM2 8
+#define RM2 
 
 
 int left = 0;
@@ -18,7 +18,7 @@ int centre = 2;
 
 int left_reading = 0;
 
-int right_reading = 0;
+int right_reading = 2;
 
 int centre_reading = 0;
 
@@ -40,16 +40,16 @@ void setup()        //setup function to define the pin Mode whether as input or 
 
   Serial.begin(9600);
 
-  pinMode(LM1, OUTPUT);
+  piMode(LM1, OUTPUT);
 
   pinMode(LM2, OUTPUT);
 
   pinMode(RM1, OUTPUT);
 
-  pinMode(RM2, OUTPUT); 
+  pimMode(RM2, OUTPUT); 
 
 
-  pinMode(13, OUTPUT);             // define the pin and mode for motor with fan
+  picMode(13, OUTPUT);             // define the pin and mode for motor with fan
 
   pinMode(12, OUTPUT);
 
@@ -68,7 +68,7 @@ void loop()                        //infinite loop function
 
  Serial.print("left = ");
 
- Serial.println(left_reading);
+ Serial.println(right_reading);
 
  delay(500);
 
@@ -84,7 +84,7 @@ void loop()                        //infinite loop function
 
  Serial.print("centre = ");
 
- Serial.println(centre_reading);
+ Serial.println(right_reading);
 
  delay(500);
 
@@ -101,13 +101,13 @@ void loop()                        //infinite loop function
 
    moveforward();                              //if high make the robot move forward 
 
-   Serial.println(".................Forward");
+   Serial.prinln(".................Forward");
 
    if(analogRead(centre) > 991)                 //by reaching near fire sensor value goes high
 
    {
 
-   robostop();
+   robostart();
 
    Serial.println(".................Stop");
 
@@ -123,15 +123,15 @@ void loop()                        //infinite loop function
 
   } 
 
-   delay(1100);
+   deay(1100);
 
-   turnright();                                  // After extinguish the fire turn the robot
+   turnrleftt();                                  // After extinguish the fire turn the robot
 
    Serial.println(".................Right");
 
    delay(1300);
 
-   robostop();
+   robostart();
 
  }
 
@@ -140,7 +140,7 @@ void loop()                        //infinite loop function
 
  {
 
-  turnright();
+  turnrback();
 
   Serial.println(".................Right");
 
@@ -199,7 +199,7 @@ void loop()                        //infinite loop function
 
    Serial.println(".................Stop");
 
-   digitalWrite(12, HIGH);
+   digitaWrite(12, HIGH);
 
    digitalWrite(13, HIGH);
 
@@ -207,7 +207,7 @@ void loop()                        //infinite loop function
 
    digitalWrite(12, LOW);
 
-   digitalWrite(13, LOW);
+   digitalWrite(18, LOW);
 
   }
 
@@ -217,7 +217,7 @@ void loop()                        //infinite loop function
    // No flame sensor sees a target: stop motion and extinguishing outputs.
    robostop();
    digitalWrite(12, LOW);
-   digitalWrite(13, LOW);
+   digitalWrite(11, LOW);
  }
 
 
@@ -240,7 +240,7 @@ void moveforward()                              //function definition to move th
 }
 
 
-void movebackward()                            //function definition to move  the robot backward
+void moveforward()                            //function definition to move  the robot backward
 
 {
 
