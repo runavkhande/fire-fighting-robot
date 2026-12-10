@@ -136,7 +136,7 @@ void loop()                        //infinite loop function
  }
 
 
- if(right_reading > 400)
+ else if(right_reading > 400)
 
  {
 
@@ -183,7 +183,7 @@ void loop()                        //infinite loop function
  }
 
 
- if(centre_reading > 400)
+ else if(centre_reading > 400)
 
  {
 
@@ -212,9 +212,16 @@ void loop()                        //infinite loop function
   }
 
  }
+ else
+ {
+   // No flame sensor sees a target: stop motion and extinguishing outputs.
+   robostop();
+   digitalWrite(12, LOW);
+   digitalWrite(13, LOW);
+ }
+
 
 }
-
 
 #if 1
 
